@@ -1,0 +1,78 @@
+.topbar {
+  background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-dark) 100%);
+  padding: 8px 0;
+  overflow: hidden;
+  position: relative;
+  z-index: 1001;
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.topbar-contact {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+}
+.topbar-contact a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255,255,255,0.9);
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+.topbar-contact a:hover { color: var(--gold); }
+.topbar-contact .icon { color: var(--gold); font-size: 14px; }
+
+.topbar-marquee-wrap {
+  flex: 1;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+.topbar-marquee {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 18s linear infinite;
+  width: max-content;
+}
+.topbar-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.9);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 30px;
+  letter-spacing: 0.5px;
+}
+.topbar-marquee-item .star { color: var(--gold); }
+.topbar-marquee-dot {
+  color: rgba(255,255,255,0.3);
+  padding: 0 8px;
+}
+
+.topbar-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255,255,255,0.9);
+  font-size: 13px;
+  font-weight: 500;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.topbar-location .icon { color: var(--gold); }
+
+@media (max-width: 900px) {
+  .topbar-contact { display: none; }
+  .topbar-location { display: none; }
+}
+@media (max-width: 600px) {
+  .topbar { padding: 7px 0; }
+}

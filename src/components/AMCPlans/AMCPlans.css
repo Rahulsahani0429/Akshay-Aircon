@@ -1,0 +1,112 @@
+.amc {
+  padding: var(--section-padding);
+  position: relative;
+  overflow: hidden;
+}
+.amc-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #001836 0%, #002060 50%, #001050 100%);
+}
+.amc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+  position: relative;
+  z-index: 2;
+}
+.amc-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 24px;
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+  cursor: default;
+}
+.amc-card.featured {
+  background: rgba(255,255,255,0.12);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px var(--gold), 0 30px 80px rgba(255,184,0,0.15);
+}
+.amc-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 5px 12px;
+  border-radius: 50px;
+  text-transform: uppercase;
+}
+.amc-plan-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.amc-price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 28px;
+}
+.amc-price-num {
+  font-size: 46px;
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: -2px;
+  line-height: 1;
+}
+.amc-price-period {
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+  font-weight: 500;
+}
+.amc-features {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  margin-bottom: 28px;
+}
+.amc-feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+  font-weight: 500;
+}
+.amc-feature.missing { color: rgba(255,255,255,0.25); text-decoration: line-through; }
+.amc-cta {
+  display: block;
+  text-align: center;
+  padding: 14px;
+  border-radius: 12px;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  transition: var(--transition);
+  letter-spacing: 0.3px;
+}
+.amc-cta:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 900px) { .amc-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; } }
+@media (max-width: 600px) { .amc-grid { max-width: 100%; } }

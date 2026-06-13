@@ -1,0 +1,51 @@
+.brands {
+  padding: var(--section-padding);
+  background: var(--white);
+  overflow: hidden;
+}
+.brands-carousel-wrap {
+  position: relative;
+  overflow: hidden;
+  margin-top: 20px;
+}
+.brands-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(90deg, white 0%, transparent 15%, transparent 85%, white 100%);
+  pointer-events: none;
+}
+.brands-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+.brands-track:hover { animation-play-state: paused; }
+.brand-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--white);
+  border: 1.5px solid rgba(0,48,135,0.08);
+  border-radius: 16px;
+  padding: 20px 28px;
+  min-width: 130px;
+  box-shadow: var(--shadow-sm);
+  cursor: default;
+  transition: var(--transition);
+}
+.brand-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(0,48,135,0.2);
+}
+.brand-icon { font-size: 32px; }
+.brand-name {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}

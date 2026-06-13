@@ -1,0 +1,111 @@
+.howitworks {
+  padding: var(--section-padding);
+  background: linear-gradient(180deg, var(--light-bg) 0%, var(--white) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.howitworks-timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  bottom: 20px;
+  width: 2px;
+  background: rgba(0,48,135,0.1);
+  transform: translateX(-50%);
+}
+.timeline-line-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--primary) 0%, var(--accent) 100%);
+  transform-origin: top;
+  border-radius: 2px;
+}
+
+.timeline-step {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 20px 0;
+  position: relative;
+}
+.timeline-step.left { flex-direction: row; }
+.timeline-step.right { flex-direction: row-reverse; }
+
+.timeline-step.left .timeline-card { text-align: right; }
+.timeline-step.right .timeline-card { text-align: left; }
+
+.timeline-connector {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.timeline-dot {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 14px;
+  box-shadow: 0 8px 24px rgba(0,48,135,0.3);
+  z-index: 2;
+  border: 3px solid white;
+}
+
+.timeline-card {
+  flex: 1;
+  background: var(--white);
+  border-radius: 20px;
+  padding: 28px 30px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(0,48,135,0.06);
+  transition: var(--transition);
+}
+.timeline-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.timeline-emoji { font-size: 32px; display: block; margin-bottom: 10px; }
+.timeline-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+.timeline-desc {
+  font-size: 14px;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .timeline-line { left: 28px; }
+  .timeline-step, .timeline-step.left, .timeline-step.right {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 70px;
+    gap: 12px;
+  }
+  .timeline-connector {
+    position: absolute;
+    left: 0;
+    top: 24px;
+  }
+  .timeline-step.left .timeline-card,
+  .timeline-step.right .timeline-card { text-align: left; }
+}

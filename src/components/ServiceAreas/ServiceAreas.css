@@ -1,0 +1,107 @@
+.areas {
+  padding: var(--section-padding);
+  background: var(--light-bg);
+}
+.areas-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.areas-map {
+  position: relative;
+}
+.areas-map-bg {
+  background: linear-gradient(135deg, rgba(0,48,135,0.06) 0%, rgba(227,27,35,0.04) 100%);
+  border: 2px solid rgba(0,48,135,0.1);
+  border-radius: 24px;
+  height: 420px;
+  position: relative;
+  overflow: hidden;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(0,48,135,0.04) 0%, transparent 70%);
+}
+.area-pin {
+  position: absolute;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.area-pin-dot {
+  font-size: 20px;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.2));
+}
+.area-pin.main .area-pin-dot { font-size: 28px; }
+.area-pin-ring {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(227,27,35,0.4);
+  animation: pulse-ring 2s ease-out infinite;
+}
+.area-pin-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--primary);
+  background: white;
+  padding: 2px 8px;
+  border-radius: 50px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  white-space: nowrap;
+}
+
+/* List */
+.areas-list { }
+.areas-list-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+}
+.areas-chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.area-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--white);
+  border: 1.5px solid rgba(0,48,135,0.08);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+.area-chip:hover {
+  border-color: var(--primary);
+  transform: translateX(4px);
+}
+.area-chip.main {
+  border-color: var(--accent);
+  background: rgba(227,27,35,0.04);
+}
+.area-chip span { font-size: 20px; }
+.area-chip strong { display: block; font-size: 14px; color: var(--text-dark); }
+.area-chip small { font-size: 11px; color: var(--text-light); }
+.areas-nearby {
+  font-size: 13px;
+  color: var(--text-light);
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .areas-layout { grid-template-columns: 1fr; }
+  .areas-map { display: none; }
+  .areas-chips { grid-template-columns: 1fr; }
+}
